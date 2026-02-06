@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>San Valentín 💘</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 450px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #e63946;
+        }
+
+        p {
+            font-size: 18px;
+            color: #333;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 15px;
+        }
+
+        .yes {
+            background-color: #e63946;
+            color: white;
+        }
+
+        .no {
+            background-color: #adb5bd;
+            color: white;
+        }
+
+        #mensajeTriste {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #6c757d;
+            min-height: 40px;
+        }
+
+        /* Corazones */
+        .heart {
+            position: fixed;
+            top: -20px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        img {
+            width: 100%;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body onclick="activarMusica()">
+
+<div class="card" id="card">
+    <h1>💘 HOLA MI LESLITAAA PRECIOSA 💘</h1>
+
+    <p>
+        Se viene una fecha importante y quiero pasarlo a tu lado amor mío,
+        por eso quería preguntarte si:
+    </p>
+
+    <h2>¿Quieres ser mi San Valentín? 🌹</h2>
+
+    <button class="yes" onclick="acepta()">Sí 💖</button>
+    <button class="no" onclick="decirNo()">No 😅</button>
+
+    <div id="mensajeTriste"></div>
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    let contadorNo = 0;
+    const mensajes = [
+        "😢 Ouch… eso dolió un poquito 💔",
+        "🥺 Yo ya estaba ilusionado…",
+        "😭 El perrito interior está llorando",
+        "😔 Bueno… igual te quiero",
+        "💔 Mi corazón acaba de tropezar",
+        "😞 Prometo portarme bien si dices que sí",
+        "🥹 Último intento… piénsalo bonito"
+    ];
+
+    function decirNo() {
+        const mensaje = document.getElementById("mensajeTriste");
+        mensaje.innerText = mensajes[contadorNo % mensajes.length];
+        contadorNo++;
+    }
+
+    function acepta() {
+        const card = document.getElementById("card");
+        card.innerHTML = `
+            <h1>💖💖💖</h1>
+            <p style="font-size:20px; color:#e63946; font-weight:bold;">
+                Sabía que dirías sí mi amooor 🥰<br><br>
+                gracias por tantos momentos juntos 💕<br><br>
+                TE QUIEROOOOO MUCHOTEEEEE<br>
+                MI AMOOOOR 💘
+            </p>
+
+            <img src="./foto_nosotros.jpeg" alt="Nosotros ❤️">
+        `;
+        lluviaDeCorazones();
+    }
+
+    function lluviaDeCorazones() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerText = "❤️";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }, 200);
+    }
+
+    function activarMusica() {
+        document.getElementById("musica").play();
+    }
+</script>
+
+</body>
+</html>
